@@ -1,0 +1,43 @@
+.button {
+  --edge: clamp(0.95rem, 2.25vw, 1.65rem);
+  position: fixed;
+  z-index: 15;
+  right: calc(var(--edge) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--edge) + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  width: clamp(3.25rem, 4.25vw, 3.6rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 52%);
+  border-radius: 50%;
+  background: #087c48;
+  box-shadow: 0 0.4rem 1.2rem rgb(19 36 24 / 29%);
+  color: #fff;
+  transition: background-color 180ms ease, translate 180ms ease;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--site-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    translate: 0 -2px;
+    background: #07673d;
+  }
+}
+
+.button:active {
+  background: #065a36;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:hover {
+    translate: none;
+  }
+}

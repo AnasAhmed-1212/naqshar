@@ -1,0 +1,80 @@
+.progress {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 -1px;
+  height: 2px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #9b6f31, #f1c573 70%, #fff0c6);
+  box-shadow: 0 0 0.75rem rgb(241 197 115 / 60%);
+  pointer-events: none;
+}
+
+.frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.drift {
+  position: absolute;
+  inset: -1.75rem 0;
+}
+
+.shutter {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-inline-start: 2px solid #f1c573;
+  background:
+    linear-gradient(rgb(241 197 115 / 12%) 1px, transparent 1px) 0 0 / 1.4rem 1.4rem,
+    linear-gradient(90deg, rgb(241 197 115 / 12%) 1px, transparent 1px) 0 0 / 1.4rem 1.4rem,
+    linear-gradient(120deg, #352719, #181512 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.frame[data-motion-interactive] img {
+  transition: scale 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a:focus-visible .frame[data-motion-interactive] img {
+  scale: 1.055;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover .frame[data-motion-interactive] img {
+    scale: 1.055;
+  }
+}
+
+@media (width < 48rem) {
+  .drift {
+    inset: 0;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .reveal {
+    transform: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+  }
+
+  .drift {
+    inset: 0;
+  }
+
+  .progress,
+  .shutter {
+    display: none;
+  }
+
+  .frame[data-motion-interactive] img {
+    scale: 1 !important;
+    transition: none;
+  }
+}

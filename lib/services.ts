@@ -1,0 +1,183 @@
+import {
+  Armchair, Axis3D, BrainCircuit, Building2, ChartNoAxesCombined, ClipboardList,
+  DraftingCompass, Fingerprint, HardHat, Lamp, Layers3, MapPinned, MessagesSquare,
+  Satellite, Shapes, ShoppingCart, Sofa, Trees, Wrench,
+} from "lucide-react";
+
+export const services = [
+  {
+    slug: "architecture-design",
+    cover: "res-3.jpg",
+    title: "Architecture Design",
+    description: "Architectural design for private homes, commercial buildings, public facilities, and larger developments.",
+    details: ["Site and brief review", "Concept design and space planning", "Plans, sections, and elevations"],
+    Icon: DraftingCompass,
+  },
+  {
+    slug: "urban-design",
+    cover: "urban-11.jpg",
+    title: "Urban Design",
+    description: "Planning for neighborhoods and development sites, from overall land use to the streets and public spaces that connect them.",
+    details: ["Town planning and master plans", "Roads and circulation", "Land use and infrastructure planning"],
+    Icon: MapPinned,
+  },
+  {
+    slug: "interior-design-and-decor",
+    cover: "int-3.jpg",
+    title: "Interior Design & Decor",
+    description: "Interior design for homes, offices, retail spaces, exhibitions, and villas.",
+    details: ["Interior layouts and circulation", "Finishes, fixtures, and furniture", "Lighting and interior details"],
+    Icon: Armchair,
+  },
+  {
+    slug: "bespoke-furniture",
+    cover: "int-2.jpg",
+    title: "Bespoke Furniture",
+    description: "Furniture and fixtures designed around the dimensions, use, and character of a space.",
+    details: ["Built-ins and standalone pieces", "Materials and finish selection", "Fabrication details"],
+    Icon: Sofa,
+  },
+  {
+    slug: "product-design",
+    cover: "comm-1.jpg",
+    title: "Product Design",
+    description: "Custom objects and design pieces developed for the specific needs and character of a project.",
+    details: ["Concept development", "Form and material studies", "Design drawings and specifications"],
+    Icon: Shapes,
+  },
+  {
+    slug: "landscape-design",
+    cover: "civic-2.jpg",
+    title: "Landscape Design",
+    description: "Outdoor spaces for gardens, parks, public amenities, and developments.",
+    details: ["Site planning and outdoor circulation", "Planting and shade strategies", "Surfaces, paths, and seating"],
+    Icon: Trees,
+  },
+  {
+    slug: "lighting-and-acoustics",
+    cover: "comm-4.jpg",
+    title: "Lighting & Acoustics",
+    description: "Lighting and sound planning that considers how a room will be used and experienced.",
+    details: ["Illumination and fixture planning", "Sound system coordination", "Acoustic treatment and insulation"],
+    Icon: Lamp,
+  },
+  {
+    slug: "visualisation",
+    cover: "civic-3.jpg",
+    title: "Visualisation",
+    description: "Drawings, renders, and walkthroughs that help clients understand a proposed design before construction.",
+    details: ["2D drawings", "3D stills and material studies", "Animations and walkthroughs"],
+    Icon: Axis3D,
+  },
+  {
+    slug: "structure-design-consultation",
+    cover: "view-from-above-of-architectural-blueprint-on-white-paper.jpg",
+    title: "Structure Design Consultation",
+    description: "Structural design advice and coordination with the wider architectural team.",
+    details: ["Structural design consultation", "Coordination with the architecture", "Construction-stage supervision"],
+    Icon: Building2,
+  },
+  {
+    slug: "material-consultation",
+    cover: "modern-architecture-e1620293676183.jpg",
+    title: "Material Consultation",
+    description: "Advice on building materials, finishes, hardware, and fixtures, with selections suited to the project.",
+    details: ["Material and finish comparisons", "Hardware and fixture selection", "Vendor and supplier guidance"],
+    Icon: Layers3,
+  },
+  {
+    slug: "construction-and-development",
+    cover: "res-10.jpg",
+    title: "Construction & Development",
+    description: "Practical design and construction support from the development brief through to execution.",
+    details: ["Development and construction planning", "Design-to-site coordination", "Review of work against the design"],
+    Icon: HardHat,
+  },
+  {
+    slug: "renovation-and-maintenance",
+    cover: "int-4.jpg",
+    title: "Renovation & Maintenance",
+    description: "Redesign, restoration, and ongoing care for existing buildings, from focused upgrades to complex renovations.",
+    details: ["Existing site and building review", "Redesign and amendments", "Restoration and maintenance planning"],
+    Icon: Wrench,
+  },
+  {
+    slug: "project-management",
+    cover: "team-of-business-people-discussing-construction-plans.jpg",
+    title: "Project Management",
+    description: "Coordination of project schedules, materials, quality, and decisions throughout delivery.",
+    details: ["Project scheduling", "Quality and materials coordination", "Progress and delivery reviews"],
+    Icon: ClipboardList,
+  },
+  {
+    slug: "communication",
+    cover: "business-team-discussing-house-project-at-office.jpg",
+    title: "Communication",
+    description: "Clear communication of the design, scope, and value of commercial projects.",
+    details: ["Project messaging", "Design presentation materials", "Stakeholder communication"],
+    Icon: MessagesSquare,
+  },
+  {
+    slug: "artificial-intelligence",
+    cover: "civic-7.jpg",
+    title: "Artificial Intelligence",
+    description: "AI-assisted tools for exploring design options, organising project information, and supporting planning decisions.",
+    details: ["Design and concept exploration", "Planning and information analysis", "Review of design and market trends"],
+    Icon: BrainCircuit,
+  },
+  {
+    slug: "branding",
+    cover: "ex-2.jpg",
+    title: "Branding",
+    description: "Design collaboration that brings a project’s brand into its interiors, details, and visual presentation.",
+    details: ["Spatial brand expression", "Visual identity coordination", "Design decisions for branded environments"],
+    Icon: Fingerprint,
+  },
+  {
+    slug: "real-estate-evaluation-and-marketing",
+    cover: "mall-1.jpg",
+    title: "Real Estate Evaluation & Marketing",
+    description: "Market research and project positioning for real estate and development decisions.",
+    details: ["Market and comparable property research", "Pricing and positioning insights", "Project marketing support"],
+    Icon: ChartNoAxesCombined,
+  },
+  {
+    slug: "procurement",
+    cover: "co-2.jpg",
+    title: "Procurement",
+    description: "Purchasing plans that align product selection, availability, and supplier costs with the project brief.",
+    details: ["Product and supplier comparison", "Purchasing and lead-time planning", "Coordination with the design and budget"],
+    Icon: ShoppingCart,
+  },
+  {
+    slug: "gis-solutions-and-satellite-imagery",
+    cover: "urban-4.jpg",
+    title: "GIS Solutions & Satellite Imagery",
+    description: "Mapping and site information for planning, design, and development projects.",
+    details: ["Topographical surveys and site profiles", "Satellite imagery and GIS mapping", "Drone coverage and site documentation"],
+    Icon: Satellite,
+  },
+];
+
+export function getService(slug: string) {
+  return services.find((service) => service.slug === slug);
+}
+
+export const serviceQuestions = [
+  {
+    question: "What types of projects do you work on?",
+    answer: "We work on homes, workplaces, retail and exhibition spaces, civic projects, and larger urban developments.",
+  },
+  {
+    question: "Can you help from concept through construction?",
+    answer: "Yes. We can coordinate concept design, planning, material selection, visualisation, and construction-stage support around the scope of your project.",
+  },
+  {
+    question: "Can you work with an existing building?",
+    answer: "Yes. We offer renovation, redesign, restoration, and maintenance planning for existing residential and commercial buildings.",
+  },
+  {
+    question: "What should I prepare for a first consultation?",
+    answer: "Share the site or location, the kind of project you have in mind, and any known constraints. Existing drawings, photos, or a target timeline are helpful if you have them.",
+  },
+];

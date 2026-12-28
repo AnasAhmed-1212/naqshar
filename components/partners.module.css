@@ -1,0 +1,111 @@
+.section {
+  --founders-rule: rgb(241 197 115 / 25%);
+  padding-block: clamp(3.25rem, 7.5vw, 7.5rem);
+  border-top: 1px solid var(--founders-rule);
+  background:
+    radial-gradient(ellipse at 11% 0%, rgb(172 120 51 / 15%), transparent 52%),
+    #141311;
+  color: #fff8ed;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3.75rem);
+  margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.heading h2 {
+  font-size: clamp(2.5rem, 7.2vw, 7.25rem);
+  font-weight: 620;
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+}
+
+.heading em {
+  color: var(--site-accent);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+}
+
+.heading::after {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--site-accent), var(--founders-rule));
+  content: "";
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1.25rem, 2.7vw, 2.75rem);
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  --portrait-tint: #342a20;
+  min-width: 0;
+  border-bottom: 1px solid var(--founders-rule);
+}
+
+.card:nth-child(2) {
+  --portrait-tint: #403323;
+  margin-top: clamp(1.5rem, 4vw, 3.75rem);
+}
+
+.card:nth-child(3) {
+  --portrait-tint: #303027;
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--founders-rule);
+  border-radius: 0.4rem clamp(2rem, 5vw, 4.75rem) 0.4rem 0.4rem;
+  background: var(--portrait-tint);
+}
+
+.portrait img {
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.details {
+  padding-block: clamp(1rem, 2vw, 1.65rem);
+}
+
+.details h3 {
+  margin-bottom: 0.45rem;
+  font-size: clamp(1.4rem, 2.7vw, 2.65rem);
+  font-weight: 620;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.details p {
+  color: #d3c7b5;
+  font-size: clamp(0.88rem, 1.18vw, 1rem);
+  line-height: 1.55;
+}
+
+.details .role {
+  color: var(--site-accent);
+  font-weight: 550;
+}
+
+@media (width < 48rem) {
+  .grid {
+    max-width: 29rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    margin-inline: auto;
+  }
+
+  .card:nth-child(2) {
+    margin-top: 0;
+  }
+}

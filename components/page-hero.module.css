@@ -1,0 +1,124 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid rgb(241 197 115 / 32%);
+  background: #191611;
+  color: #fff9ef;
+}
+
+.hero .image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+
+.image img {
+  object-fit: cover;
+}
+
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(14 13 11 / 95%), rgb(14 13 11 / 77%) 35%, rgb(14 13 11 / 23%) 70%, rgb(14 13 11 / 6%)),
+    linear-gradient(0deg, rgb(14 13 11 / 70%), transparent 53%);
+  pointer-events: none;
+  content: "";
+}
+
+.frame {
+  display: grid;
+  align-items: end;
+  min-height: clamp(26rem, 52vw, 37rem);
+  padding-block: clamp(3rem, 6vw, 6.5rem) clamp(2.75rem, 6vw, 5rem);
+}
+
+.copy {
+  width: min(100%, 43rem);
+  min-width: 0;
+}
+
+.copy::before {
+  display: block;
+  width: clamp(2.5rem, 5vw, 5.35rem);
+  height: 2px;
+  margin-bottom: 1rem;
+  background: var(--site-accent);
+  content: "";
+}
+
+.title {
+  max-width: 16ch;
+  font-size: clamp(2.85rem, 7vw, 7.6rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.title em {
+  color: var(--site-accent);
+  font-weight: 400;
+}
+
+.description {
+  max-width: 48ch;
+  margin-top: clamp(0.85rem, 2vw, 1.4rem);
+  color: #f2e9d9;
+  font-size: clamp(1rem, 1.55vw, 1.24rem);
+  line-height: 1.57;
+}
+
+.back,
+.jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  color: #fff3db;
+  font-size: 0.94rem;
+  font-weight: 630;
+}
+
+.back {
+  margin-bottom: 0.65rem;
+}
+
+.back:hover {
+  color: var(--site-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.jump {
+  margin-top: clamp(1.25rem, 3vw, 2.05rem);
+  padding-inline: 0.95rem;
+  border: 1px solid rgb(241 197 115 / 51%);
+  border-radius: 999px;
+  background: rgb(22 18 12 / 69%);
+}
+
+.jump:hover {
+  border-color: var(--site-accent);
+  background: #332717;
+}
+
+@media (width < 48rem) {
+  .hero::after {
+    background:
+      linear-gradient(0deg, rgb(14 13 11 / 97%), rgb(14 13 11 / 82%) 43%, rgb(14 13 11 / 23%) 82%),
+      linear-gradient(90deg, rgb(14 13 11 / 30%), transparent 80%);
+  }
+
+  .frame {
+    min-height: clamp(26rem, 60svh, 32rem);
+    padding-block: 3rem 2.35rem;
+  }
+
+  .title {
+    max-width: 100%;
+    font-size: clamp(2.6rem, 10vw, 4.4rem);
+  }
+}

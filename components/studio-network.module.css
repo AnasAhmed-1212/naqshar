@@ -1,0 +1,133 @@
+.network {
+  --network-rule: #e3d7c3;
+  --network-gold: #7e5418;
+  --network-muted: #514a3e;
+  padding-block: clamp(2.5rem, 5.75vw, 5.5rem);
+  border-top: 1px solid var(--network-rule);
+  background: linear-gradient(115deg, #fffcf6, #f5eddf);
+  color: var(--site-paper-ink);
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.85rem);
+}
+
+.panel {
+  min-width: 0;
+  padding: clamp(1rem, 2.25vw, 2rem);
+  border: 1px solid var(--network-rule);
+  border-radius: 1.15rem;
+  background: #fffcf6;
+  box-shadow: 0 0.65rem 1.3rem rgb(65 42 14 / 5%);
+}
+
+.collaboratorPanel {
+  background:
+    linear-gradient(90deg, rgb(126 84 24 / 6%) 1px, transparent 1px) 0 0 / 3.2rem 3.2rem,
+    linear-gradient(155deg, #f4e7cf, #fffcf6 70%);
+}
+
+.panel h2 {
+  margin: 0 0 clamp(1rem, 2.25vw, 1.8rem);
+  font-size: clamp(2rem, 3.1vw, 3.2rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+
+.panel h2 em {
+  color: var(--network-gold);
+  font-weight: 400;
+}
+
+.clients,
+.collaborators {
+  display: grid;
+  gap: clamp(0.55rem, 1.15vw, 1rem);
+  margin: 0;
+  padding: 0;
+}
+
+.clients {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.client,
+.collaborator {
+  min-width: 0;
+  border: 1px solid var(--network-rule);
+  border-radius: 0.8rem;
+  background: #fff;
+}
+
+.client {
+  display: grid;
+  grid-template-rows: 3.9rem auto;
+  justify-items: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 7.6rem;
+  padding: 0.75rem 0.55rem;
+  color: var(--network-muted);
+  font-size: clamp(0.72rem, 0.9vw, 0.82rem);
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.clientLogo,
+.collaboratorLogo {
+  position: relative;
+  width: 100%;
+}
+
+.clientLogo {
+  height: 3.9rem;
+}
+
+.clientLogo img,
+.collaboratorLogo img {
+  object-fit: contain;
+}
+
+.collaborator {
+  display: grid;
+  grid-template-columns: clamp(4rem, 7.7vw, 7rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.7rem, 1.45vw, 1.2rem);
+  padding: 0.7rem clamp(0.65rem, 1.2vw, 1rem);
+}
+
+.collaboratorLogo {
+  height: 3.75rem;
+}
+
+.collaborator h3 {
+  margin: 0;
+  font-size: clamp(0.94rem, 1.25vw, 1.12rem);
+  font-weight: 680;
+  line-height: 1.25;
+}
+
+.collaborator p {
+  margin-top: 0.2rem;
+  color: var(--network-muted);
+  font-size: clamp(0.78rem, 1.05vw, 0.91rem);
+  line-height: 1.4;
+}
+
+@media (width < 66rem) {
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 38rem) {
+  .clients {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

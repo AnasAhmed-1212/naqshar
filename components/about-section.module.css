@@ -1,0 +1,221 @@
+.about {
+  --about-rule: rgb(121 86 25 / 24%);
+  --about-muted: #504b42;
+  border-top: 1px solid var(--about-rule);
+  background:
+    radial-gradient(ellipse at 96% 2%, rgb(241 197 115 / 22%), transparent 55%),
+    linear-gradient(112deg, #f5f0e6, #fffcf6 68%);
+  color: var(--site-paper-ink);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  align-items: center;
+  column-gap: clamp(2rem, 6.5vw, 7.25rem);
+  padding-block: clamp(2.8rem, 6.7vw, 7rem);
+}
+
+.copy {
+  grid-area: 2 / 2;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: clamp(0.65rem, 1.6vw, 1.4rem);
+  color: var(--site-dark-gold);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 1.7rem;
+  border-top: 1px solid currentColor;
+  content: "";
+}
+
+.heading {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.55rem, 4.3vw, 5.15rem);
+  font-weight: 650;
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+}
+
+.heading em {
+  display: block;
+  color: var(--site-dark-gold);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+}
+
+.introduction {
+  max-width: 52ch;
+  margin-top: clamp(1rem, 2vw, 1.8rem);
+  color: var(--about-muted);
+  font-size: clamp(0.97rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+}
+
+.principles {
+  grid-area: 3 / 2;
+  display: grid;
+  margin-top: clamp(1.25rem, 2.65vw, 2.25rem);
+  border-block: 1px solid var(--about-rule);
+}
+
+.principle {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+  padding-block: clamp(0.85rem, 1.7vw, 1.45rem);
+}
+
+.principle + .principle {
+  border-top: 1px solid var(--about-rule);
+}
+
+.principleIcon {
+  display: grid;
+  width: clamp(2.65rem, 4.5vw, 3.9rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--about-rule);
+  border-radius: 0.6rem;
+  background: #fff9ec;
+  color: var(--site-dark-gold);
+}
+
+.principle:first-child .principleIcon {
+  border-color: transparent;
+  background: #1c1a16;
+  color: var(--site-accent);
+}
+
+.principle :is(h2, h3) {
+  margin-bottom: 0.3rem;
+  font-size: clamp(1.04rem, 1.75vw, 1.45rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.principle p {
+  max-width: 48ch;
+  color: var(--about-muted);
+  font-size: clamp(0.92rem, 1.13vw, 1rem);
+  line-height: 1.55;
+}
+
+.gallery {
+  --gallery-gap: clamp(0.45rem, 1.05vw, 1rem);
+  grid-area: 1 / 1 / 5;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--gallery-gap);
+  margin: 0;
+}
+
+.staircase,
+.lattice {
+  position: relative;
+  overflow: clip;
+  border-radius: 0.35rem;
+  background: #d9cdb9;
+}
+
+.staircase {
+  grid-area: 1 / 1 / span 2;
+}
+
+.lattice {
+  grid-area: 1 / 2;
+  aspect-ratio: 0.87;
+  margin-top: clamp(0.75rem, 3.8vw, 3.5rem);
+}
+
+.gallery img {
+  object-fit: cover;
+}
+
+.staircase img {
+  object-position: 49% center;
+}
+
+.lattice img {
+  object-position: 66% center;
+  filter: saturate(0.52) sepia(0.14);
+}
+
+.projectLink {
+  grid-area: 2 / 2;
+  display: grid;
+  grid-template: auto auto / minmax(0, 1fr) auto;
+  align-content: space-between;
+  gap: 0.55rem;
+  min-height: clamp(5.25rem, 8vw, 8rem);
+  padding: clamp(0.75rem, 1.55vw, 1.4rem);
+  border: 1px solid #4f412b;
+  border-radius: 0.35rem;
+  background:
+    linear-gradient(rgb(241 197 115 / 8%) 1px, transparent 1px) 0 0 / 2rem 2rem,
+    linear-gradient(90deg, rgb(241 197 115 / 8%) 1px, transparent 1px) 0 0 / 2rem 2rem,
+    #1d1a15;
+  color: #fff7e6;
+  font-size: clamp(0.82rem, 1.48vw, 1.25rem);
+  font-weight: 650;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.projectLink svg {
+  color: var(--site-accent);
+}
+
+.projectLink span {
+  grid-column: 1 / -1;
+}
+
+.projectLink:hover {
+  background-color: #30251a;
+}
+
+.projectLink:focus-visible {
+  outline-color: var(--site-dark-gold);
+}
+
+@media (width < 56rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    row-gap: clamp(1.35rem, 4.5vw, 2.15rem);
+  }
+
+  .copy {
+    grid-area: 1 / 1;
+  }
+
+  .gallery {
+    grid-area: 2 / 1;
+    justify-self: start;
+    width: min(100%, 43rem);
+  }
+
+  .principles {
+    grid-area: 3 / 1;
+    margin-top: 0;
+  }
+
+  .heading {
+    max-width: 17ch;
+    font-size: clamp(2.45rem, 7.15vw, 4.25rem);
+  }
+}
