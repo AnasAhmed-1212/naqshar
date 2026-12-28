@@ -139,13 +139,16 @@
   border-radius: inherit;
   background: #fffefa;
   box-shadow: 0 0.8rem 2.8rem rgb(59 39 5 / 22%);
+  transition: transform 180ms ease-out;
 }
 
 .sheetLight {
   position: absolute;
   z-index: 1;
   inset: 0;
-  opacity: 0;
+  background: radial-gradient(ellipse at var(--sheet-light-x, 50%) var(--sheet-light-y, 50%), rgb(255 238 191 / 55%), rgb(245 193 114 / 16%) 33%, transparent 68%);
+  opacity: var(--sheet-light-opacity, 0);
+  transition: opacity 180ms ease-out;
   mix-blend-mode: screen;
   pointer-events: none;
 }
@@ -407,7 +410,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (width < 54rem), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .sheetSurface {
     transform: none !important;
   }
@@ -415,7 +418,9 @@
   .sheetLight {
     display: none;
   }
+}
 
+@media (prefers-reduced-motion: reduce) {
   .socials a,
   .phone {
     transition: none;

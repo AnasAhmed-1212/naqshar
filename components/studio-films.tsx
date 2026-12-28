@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollSmoother } from "gsap/ScrollSmoother";
+import { getSiteSmoother } from "@/lib/desktop-motion";
 import { Play, X } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
@@ -35,7 +35,7 @@ export function StudioFilms({ films }: { films: ProjectFilm[] }) {
     video.src = film.videoSrc;
 
     dialog.showModal();
-    const smoother = ScrollSmoother.get();
+    const smoother = getSiteSmoother();
     if (smoother && !smoother.paused()) {
       smoother.paused(true);
       unlockScroll.current = () => smoother.paused(false);

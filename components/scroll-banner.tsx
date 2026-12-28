@@ -1,13 +1,10 @@
 "use client";
 
-import gsap from "gsap";
-import { ScrollSmoother } from "gsap/ScrollSmoother";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { ScrollTrigger } from "gsap/ScrollTrigger";
+import { getSiteSmoother, watchDesktopMotion } from "@/lib/desktop-motion";
 import { ArrowDown } from "lucide-react";
 import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import styles from "./scroll-banner.module.css";
-
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 export function ScrollBanner({ opening, children }: { opening: ReactNode; children: ReactNode }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -23,82 +20,84 @@ export function ScrollBanner({ opening, children }: { opening: ReactNode; childr
     const header = document.querySelector<HTMLElement>(".site-header");
     if (!stage || !front || !sheet || !details) return;
 
-    const motion = gsap.matchMedia();
-    // Let the shared layout install its scroll proxy before the banner pins.
-    const frame = window.requestAnimationFrame(() => {
-      motion.add("(min-width: 54rem) and (prefers-reduced-motion: no-preference)", () => {
-        const headerHeight = () => header?.offsetHeight ?? 0;
-        stage.dataset.scrollReveal = "pinned";
+    return watchDesktopMotion(({ gsap }) => {
+      let animation: gsap.Context | undefined;
+      // Let the shared layout install its scroll proxy before the banner pins.
+      const frame = window.requestAnimationFrame(() => {
+        animation = gsap.context(() => {
+          const headerHeight = () => header?.offsetHeight ?? 0;
+          stage.dataset.scrollReveal = "pinned";
 
-        const coverScale = () => Math.max(
-          front.clientWidth / sheet.offsetWidth,
-          front.clientHeight / sheet.offsetHeight,
-        );
+          const coverScale = () => Math.max(
+            front.clientWidth / sheet.offsetWidth,
+            front.clientHeight / sheet.offsetHeight,
+          );
 
-        const reveal = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: stage,
-            start: () => {
-              // Let the full hero enter the viewport before it pins on very short screens.
-              const overflow = Math.max(0, stage.offsetHeight + headerHeight() - window.innerHeight);
-              return `top ${headerHeight() - overflow}px`;
+          const reveal = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: stage,
+              start: () => {
+                // Let the full hero enter the viewport before it pins on very short screens.
+                const overflow = Math.max(0, stage.offsetHeight + headerHeight() - window.innerHeight);
+                return `top ${headerHeight() - overflow}px`;
+              },
+              end: () => `+=${Math.max(440, window.innerHeight * 0.72)}`,
+              pin: true,
+              scrub: true,
+              invalidateOnRefresh: true,
+              onUpdate: ({ progress }) => {
+                sheet.toggleAttribute("data-sheet-scrolling", progress > 0.005);
+              },
             },
-            end: () => `+=${Math.max(440, window.innerHeight * 0.72)}`,
-            pin: true,
-            scrub: true,
-            invalidateOnRefresh: true,
-            onUpdate: ({ progress }) => {
-              sheet.toggleAttribute("data-sheet-scrolling", progress > 0.005);
-            },
-          },
+          });
+
+          const frontContent = front.querySelectorAll("[data-opening-fade]");
+          const cardTitle = sheet.querySelectorAll("[data-card-title-line]");
+          const heroTitle = details.querySelectorAll("[data-hero-title-line]");
+
+          reveal
+            .to(frontContent, { autoAlpha: 0, duration: 0.26 }, 0.04)
+            .to(sheet, { rotation: 76, scale: 1.45, xPercent: -19, yPercent: -8, duration: 0.31 }, 0)
+            .to(sheet, { rotation: 251, scale: () => coverScale() * 0.78, xPercent: 17, yPercent: 3, duration: 0.37 }, 0.31)
+            .to(sheet, {
+              rotation: 360,
+              scale: () => coverScale() * 1.14,
+              xPercent: 0,
+              yPercent: 0,
+              y: 0,
+              duration: 0.32,
+            }, 0.68)
+            .to(cardTitle, {
+              xPercent: (index) => index % 2 === 0 ? -34 : 34,
+              opacity: 0,
+              duration: 0.3,
+            }, 0.48)
+            .fromTo(heroTitle, {
+              xPercent: (index) => index % 2 === 0 ? -28 : 28,
+              opacity: 0,
+            }, {
+              xPercent: 0,
+              opacity: 1,
+              duration: 0.3,
+              ease: "power2.out",
+            }, 0.7)
+            .to(front, { autoAlpha: 0, duration: 0.22 }, 0.78);
+
+          triggerRef.current = reveal.scrollTrigger ?? null;
+          return () => {
+            delete stage.dataset.scrollReveal;
+            sheet.removeAttribute("data-sheet-scrolling");
+            triggerRef.current = null;
+          };
         });
-
-        const frontContent = front.querySelectorAll("[data-opening-fade]");
-        const cardTitle = sheet.querySelectorAll("[data-card-title-line]");
-        const heroTitle = details.querySelectorAll("[data-hero-title-line]");
-
-        reveal
-          .to(frontContent, { autoAlpha: 0, duration: 0.26 }, 0.04)
-          .to(sheet, { rotation: 76, scale: 1.45, xPercent: -19, yPercent: -8, duration: 0.31 }, 0)
-          .to(sheet, { rotation: 251, scale: () => coverScale() * 0.78, xPercent: 17, yPercent: 3, duration: 0.37 }, 0.31)
-          .to(sheet, {
-            rotation: 360,
-            scale: () => coverScale() * 1.14,
-            xPercent: 0,
-            yPercent: 0,
-            y: 0,
-            duration: 0.32,
-          }, 0.68)
-          .to(cardTitle, {
-            xPercent: (index) => index % 2 === 0 ? -34 : 34,
-            opacity: 0,
-            duration: 0.3,
-          }, 0.48)
-          .fromTo(heroTitle, {
-            xPercent: (index) => index % 2 === 0 ? -28 : 28,
-            opacity: 0,
-          }, {
-            xPercent: 0,
-            opacity: 1,
-            duration: 0.3,
-            ease: "power2.out",
-          }, 0.7)
-          .to(front, { autoAlpha: 0, duration: 0.22 }, 0.78);
-
-        triggerRef.current = reveal.scrollTrigger ?? null;
-        return () => {
-          delete stage.dataset.scrollReveal;
-          sheet.removeAttribute("data-sheet-scrolling");
-          triggerRef.current = null;
-        };
       });
-    });
 
-    return () => {
-      window.cancelAnimationFrame(frame);
-      motion.revert();
-    };
+      return () => {
+        window.cancelAnimationFrame(frame);
+        animation?.revert();
+      };
+    });
   }, []);
 
   function showDetails() {
@@ -106,7 +105,7 @@ export function ScrollBanner({ opening, children }: { opening: ReactNode; childr
     if (!trigger) return false;
     if (trigger.progress < 1) {
       trigger.scroll(trigger.end);
-      ScrollTrigger.update();
+      trigger.update();
     }
     return true;
   }
@@ -117,7 +116,7 @@ export function ScrollBanner({ opening, children }: { opening: ReactNode; childr
     const details = detailsRef.current;
     if (!details) return;
 
-    const smoother = ScrollSmoother.get();
+    const smoother = getSiteSmoother();
     if (!showDetails()) {
       if (!smoother) return;
       const headerHeight = document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 0;

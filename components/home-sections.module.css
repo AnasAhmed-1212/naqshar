@@ -256,7 +256,9 @@
     border-top: 1px solid var(--approach-rule);
     border-inline-start: 0;
   }
+}
 
+@media (width < 54rem) {
   .tickerTrack {
     animation-duration: 28s;
   }

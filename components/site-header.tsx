@@ -1,7 +1,7 @@
 "use client";
 
-import gsap from "gsap";
-import { ScrollSmoother } from "gsap/ScrollSmoother";
+import type gsap from "gsap";
+import { desktopMotionQuery, getSiteSmoother, watchDesktopMotion } from "@/lib/desktop-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,50 +22,49 @@ export function SiteHeader() {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    const animation = gsap.context(() => {
-      timelineRef.current = gsap.timeline({
-        paused: true,
-        onReverseComplete: () => dialog.close(),
-      })
-        .fromTo(dialog, { clipPath: "inset(100% 0 0 0)" }, {
-          clipPath: "inset(0% 0 0 0)",
-          duration: 0.48,
-          ease: "power3.inOut",
+    return watchDesktopMotion(({ gsap }) => {
+      const animation = gsap.context(() => {
+        timelineRef.current = gsap.timeline({
+          paused: true,
+          onReverseComplete: () => dialog.close(),
         })
-        .fromTo("[data-menu-row]", { y: 20, opacity: 0 }, {
-          y: 0,
-          opacity: 1,
-          duration: 0.3,
-          stagger: 0.035,
-          ease: "power2.out",
-        }, 0.17);
-    }, dialog);
+          .fromTo(dialog, { clipPath: "inset(100% 0 0 0)" }, {
+            clipPath: "inset(0% 0 0 0)",
+            duration: 0.48,
+            ease: "power3.inOut",
+          })
+          .fromTo("[data-menu-row]", { y: 20, opacity: 0 }, {
+            y: 0,
+            opacity: 1,
+            duration: 0.3,
+            stagger: 0.035,
+            ease: "power2.out",
+          }, 0.17);
+      }, dialog);
+      if (dialog.open) timelineRef.current?.progress(1).pause();
 
-    return () => {
-      animation.revert();
-      timelineRef.current = null;
-    };
+      return () => {
+        animation.revert();
+        timelineRef.current = null;
+      };
+    });
   }, []);
 
   function openMenu() {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
 
-    ScrollSmoother.get()?.paused(true);
+    getSiteSmoother()?.paused(true);
     dialog.showModal();
     setMenuOpen(true);
 
     const timeline = timelineRef.current;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      timeline?.progress(1).pause();
-    } else {
-      timeline?.play(0);
-    }
+    if (window.matchMedia(desktopMotionQuery).matches) timeline?.play(0);
   }
 
   function closeMenu(animate = true) {
     const timeline = timelineRef.current;
-    if (animate && timeline?.progress() && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (animate && timeline?.progress() && window.matchMedia(desktopMotionQuery).matches) {
       timeline.reverse();
       return;
     }
@@ -83,7 +82,7 @@ export function SiteHeader() {
             alt=""
             width={326}
             height={162}
-            unoptimized
+            sizes="(max-width: 28rem) clamp(3rem, 15vw, 5rem), (max-width: 45rem) 5rem, 6.25rem"
             loading="eager"
           />
         </Link>
@@ -127,7 +126,7 @@ export function SiteHeader() {
         aria-label="Site menu"
         ref={dialogRef}
         onClose={() => {
-          ScrollSmoother.get()?.paused(false);
+          getSiteSmoother()?.paused(false);
           setMenuOpen(false);
         }}
         onCancel={(event) => {

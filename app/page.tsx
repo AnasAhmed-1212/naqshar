@@ -48,7 +48,7 @@ export default function Home() {
         opening={
           <>
             <div className={styles.drawing} aria-hidden="true">
-              <Image src={bannerDrawing} alt="" fill sizes="(width < 54rem) 1200px, 100vw" loading="eager" />
+              <Image src={bannerDrawing} alt="" fill sizes="100vw" loading="eager" fetchPriority="low" />
             </div>
 
             <div className={styles.rail} data-opening-fade>
@@ -62,7 +62,6 @@ export default function Home() {
                   width={326}
                   height={162}
                   sizes="160px"
-                  unoptimized
                 />
               </Link>
               <SocialLinks className={styles.socials} label="Naqshar social profiles on the homepage" />
@@ -90,6 +89,7 @@ export default function Home() {
                   fill
                   sizes="(width < 54rem) min(78vw, 23rem), 30vw"
                   loading="eager"
+                  fetchPriority="high"
                 />
               </div>
             </HeroCard>
@@ -124,8 +124,7 @@ export default function Home() {
             <Image
               src={architect}
               alt="Architect in a hard hat holding a model of a house"
-              sizes="(width < 54rem) 100vw, 58vw"
-              loading="eager"
+              sizes="(width < 54rem) 100vw, 42vw"
             />
           </div>
         </div>

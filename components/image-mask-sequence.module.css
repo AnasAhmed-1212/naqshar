@@ -100,3 +100,9 @@
   padding-top: clamp(1.6rem, 3vw, 2.55rem);
   background: linear-gradient(transparent, rgb(17 14 11 / 94%));
 }
+
+@media (width < 54rem), (hover: none), (pointer: coarse) {
+  .sequence {
+    display: none;
+  }
+}

@@ -35,7 +35,7 @@ export function SiteFooter() {
                 width={326}
                 height={162}
                 alt=""
-                unoptimized
+                sizes="9rem"
               />
             </Link>
             <p>

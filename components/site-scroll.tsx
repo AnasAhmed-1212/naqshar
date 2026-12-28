@@ -1,11 +1,7 @@
 "use client";
 
-import gsap from "gsap";
-import { ScrollSmoother } from "gsap/ScrollSmoother";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
-
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+import { watchDesktopMotion } from "@/lib/desktop-motion";
 
 export function SiteScroll({ children }: { children: ReactNode }) {
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -16,21 +12,23 @@ export function SiteScroll({ children }: { children: ReactNode }) {
     const content = contentRef.current;
     if (!wrapper || !content) return;
 
-    const motion = gsap.matchMedia();
-    motion.add("(prefers-reduced-motion: no-preference)", () => {
+    return watchDesktopMotion(({ ScrollSmoother, observeScrollEffects }) => {
       const smoother = ScrollSmoother.create({
         wrapper,
         content,
         smooth: 0.85,
-        smoothTouch: 0.15,
         ease: "power3.out",
         onFocusIn: (smoother, event) => event.target instanceof Node && smoother.content().contains(event.target),
       });
 
       if (document.querySelector(".site-menu[open]")) smoother.paused(true);
-    });
+      const stopEffects = observeScrollEffects(content);
 
-    return () => motion.revert();
+      return () => {
+        stopEffects();
+        smoother.kill();
+      };
+    });
   }, []);
 
   return (

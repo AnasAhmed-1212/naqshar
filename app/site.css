@@ -524,10 +524,17 @@ html:has(.site-menu[open]) {
 }
 
 .site-intro {
+  display: none;
   position: fixed;
   z-index: 50;
   inset: 0;
   animation: site-intro-fallback 1ms 4s forwards;
+}
+
+@media (min-width: 54rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .site-intro:not([hidden]) {
+    display: block;
+  }
 }
 
 .site-intro-shape {
@@ -648,14 +655,6 @@ html:has(.site-menu[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-intro {
-    display: none;
-  }
-
-  .site-intro-track span {
-    animation: none;
-  }
-
   .titanium-control::after {
     transition: none;
   }

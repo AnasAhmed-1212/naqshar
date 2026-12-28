@@ -1,12 +1,9 @@
 "use client";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { desktopMotionQuery, desktopViewportQuery, watchDesktopMotion } from "@/lib/desktop-motion";
 import Image, { type StaticImageData } from "next/image";
 import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import styles from "./image-mask-sequence.module.css";
-
-gsap.registerPlugin(ScrollTrigger);
 
 type SequenceImage = {
   src: StaticImageData;
@@ -19,16 +16,14 @@ type ImageMaskSequenceProps = {
   caption: string;
 };
 
-const desktopQuery = "(min-width: 54rem)";
-
 function subscribeToDesktopViewport(onChange: () => void) {
-  const viewport = window.matchMedia(desktopQuery);
+  const viewport = window.matchMedia(desktopViewportQuery);
   viewport.addEventListener("change", onChange);
   return () => viewport.removeEventListener("change", onChange);
 }
 
 function isDesktopViewport() {
-  return window.matchMedia(desktopQuery).matches;
+  return window.matchMedia(desktopViewportQuery).matches;
 }
 
 function getServerSnapshot() {
@@ -48,44 +43,46 @@ function DesktopImageMaskSequence({ first, second, caption }: ImageMaskSequenceP
     const header = document.querySelector<HTMLElement>(".site-header");
     if (!stage) return;
 
-    const motion = gsap.matchMedia();
-    // Wait for the opening banner and smooth scroller to set up their scroll measurements.
-    const frame = window.requestAnimationFrame(() => {
-      motion.add(desktopQuery + " and (prefers-reduced-motion: no-preference) and (min-height: 30rem)", () => {
-        stage.dataset.scrollMask = "";
+    return watchDesktopMotion(({ gsap }) => {
+      let animation: gsap.Context | undefined;
+      // Wait for the opening banner and smooth scroller to set up their scroll measurements.
+      const frame = window.requestAnimationFrame(() => {
+        animation = gsap.context(() => {
+          stage.dataset.scrollMask = "";
 
-        const transition = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: stage,
-            start: () => `top ${header?.offsetHeight ?? 0}px`,
-            end: () => `+=${Math.max(240, Math.round(stage.offsetHeight * 0.8))}`,
-            pin: true,
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
+          const transition = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: stage,
+              start: () => `top ${header?.offsetHeight ?? 0}px`,
+              end: () => `+=${Math.max(240, Math.round(stage.offsetHeight * 0.8))}`,
+              pin: true,
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          transition
+            .fromTo(stage, { "--mask-edge": "0%", "--daylight-scale": 1.02, "--dusk-scale": 1.08 }, {
+              "--mask-edge": "102%",
+              "--daylight-scale": 1.07,
+              "--dusk-scale": 1,
+              duration: 1,
+            })
+            .to(stage, { "--sweep-opacity": 1, duration: 0.14 }, 0)
+            .to(stage, { "--sweep-opacity": 0, duration: 0.13 }, 0.87);
+
+          return () => {
+            delete stage.dataset.scrollMask;
+          };
         });
-
-        transition
-          .fromTo(stage, { "--mask-edge": "0%", "--daylight-scale": 1.02, "--dusk-scale": 1.08 }, {
-            "--mask-edge": "102%",
-            "--daylight-scale": 1.07,
-            "--dusk-scale": 1,
-            duration: 1,
-          })
-          .to(stage, { "--sweep-opacity": 1, duration: 0.14 }, 0)
-          .to(stage, { "--sweep-opacity": 0, duration: 0.13 }, 0.87);
-
-        return () => {
-          delete stage.dataset.scrollMask;
-        };
       });
-    });
 
-    return () => {
-      window.cancelAnimationFrame(frame);
-      motion.revert();
-    };
+      return () => {
+        window.cancelAnimationFrame(frame);
+        animation?.revert();
+      };
+    }, desktopMotionQuery + " and (min-height: 30rem)");
   }, []);
 
   return (

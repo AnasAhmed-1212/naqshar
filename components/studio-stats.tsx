@@ -1,6 +1,6 @@
 "use client";
 
-import gsap from "gsap";
+import { watchDesktopMotion } from "@/lib/desktop-motion";
 import { Building2, Handshake, UsersRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import styles from "./studio-stats.module.css";
@@ -19,40 +19,30 @@ function StatValue({ value }: { value: number }) {
 
   useEffect(() => {
     const element = valueRef.current;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!element || reducedMotion.matches || !window.IntersectionObserver) return;
+    if (!element) return;
 
-    const counter = { value: 0 };
-    let animation: gsap.core.Tween | undefined;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting || reducedMotion.matches) return;
-
-      observer.disconnect();
-      setCount(0);
-      animation = gsap.to(counter, {
-        value,
-        duration: 1.6,
-        ease: "power2.out",
-        onUpdate: () => setCount(Math.floor(counter.value)),
+    return watchDesktopMotion(({ gsap }) => {
+      const counter = { value: 0 };
+      let animation: gsap.core.Tween | undefined;
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        setCount(0);
+        animation = gsap.to(counter, {
+          value,
+          duration: 1.6,
+          ease: "power2.out",
+          onUpdate: () => setCount(Math.floor(counter.value)),
+        });
       });
+      observer.observe(element);
+
+      return () => {
+        observer.disconnect();
+        animation?.kill();
+        setCount(value);
+      };
     });
-    observer.observe(element);
-
-    function finishWithReducedMotion() {
-      if (!reducedMotion.matches) return;
-
-      animation?.kill();
-      setCount(value);
-    }
-
-    reducedMotion.addEventListener("change", finishWithReducedMotion);
-
-    return () => {
-      observer.disconnect();
-      animation?.kill();
-      reducedMotion.removeEventListener("change", finishWithReducedMotion);
-    };
   }, [value]);
 
   return (
