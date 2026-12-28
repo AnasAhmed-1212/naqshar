@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-seo";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { ProjectEnquiry } from "@/components/project-enquiry";
@@ -10,10 +10,12 @@ import { services } from "@/lib/services";
 import { naqsharImage } from "@/lib/naqshar-images";
 import { studioAddress, studioDirections, studioEmails, studioMap, studioPhones } from "@/lib/studio-contact";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Contact Naqshar’s Karachi studio to discuss an architecture, interiors, planning, or development project.",
-};
+export const metadata = pageMetadata({
+  path: "/contact-us",
+  title: "Contact Our Architects in Karachi",
+  description: "Contact Naqshar Architects & Consultants in DHA Phase VI, Karachi. Enquire about architectural design, interiors, planning, or construction.",
+  image: { src: naqsharImage("int-3.jpg"), alt: "A corporate interior from Naqshar’s portfolio" },
+});
 
 export default function ContactPage() {
   return (

@@ -6,20 +6,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, MapPin, Menu, X } from "lucide-react";
+import { siteNavigation } from "@/lib/site-navigation";
 import { studioAddress, studioDirections, studioDistrict, studioEmails, studioStreet } from "@/lib/studio-contact";
 import { SocialLinks } from "./social-links";
 import { ScrollProgress } from "./scroll-motion";
 import { useEffect, useRef, useState } from "react";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/about-us", label: "About Us" },
-  { href: "/services", label: "Services" },
-  { href: "/projects", label: "Projects" },
-  { href: "/our-team", label: "Our Team" },
-  { href: "/blogs", label: "Blogs" },
-  { href: "/contact-us", label: "Contact" },
-];
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -154,7 +145,7 @@ export function SiteHeader() {
           <div className="site-menu-content">
             <nav aria-label="Main navigation">
               <ul className="site-nav-links">
-                {links.map(({ href, label }) => (
+                {siteNavigation.map(({ href, label }) => (
                   <li key={href} data-menu-row>
                     <Link
                       className="site-nav-link"

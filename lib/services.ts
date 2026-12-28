@@ -7,6 +7,9 @@ import {
 export const services = [
   {
     slug: "architecture-design",
+    searchTitle: "Architectural Design Services in Karachi",
+    overview: "Architectural design begins with the site, the client’s brief, and how the building will be used. Our architects in Karachi develop floor plans, elevations, and design drawings for houses, workplaces, and public buildings across Pakistan.",
+    relatedProjectCategory: "residential",
     cover: "res-3.jpg",
     title: "Architecture Design",
     description: "Architectural design for private homes, commercial buildings, public facilities, and larger developments.",
@@ -15,6 +18,9 @@ export const services = [
   },
   {
     slug: "urban-design",
+    searchTitle: "Urban Planning & Master Planning in Karachi",
+    overview: "Our urban design work connects land use, pedestrian movement, streets, and infrastructure. Master plans help clients understand how a site can develop in stages and how its buildings and public spaces fit into the surrounding city.",
+    relatedProjectCategory: "urban-interventions",
     cover: "urban-11.jpg",
     title: "Urban Design",
     description: "Planning for neighborhoods and development sites, from overall land use to the streets and public spaces that connect them.",
@@ -23,6 +29,9 @@ export const services = [
   },
   {
     slug: "interior-design-and-decor",
+    searchTitle: "Interior Design Services in Karachi",
+    overview: "Our interior designers plan homes, workplaces, retail spaces, and exhibitions around circulation, lighting, finishes, and furniture. We carry those choices through to the details that contractors and fabricators need on site.",
+    relatedProjectCategory: "interior",
     cover: "int-3.jpg",
     title: "Interior Design & Decor",
     description: "Interior design for homes, offices, retail spaces, exhibitions, and villas.",
@@ -31,6 +40,9 @@ export const services = [
   },
   {
     slug: "bespoke-furniture",
+    searchTitle: "Bespoke Furniture Design in Karachi",
+    overview: "Built-in cabinetry, workstations, and standalone furniture can solve layout and storage problems that standard pieces cannot. We develop custom furniture around dimensions, materials, use, and fabrication.",
+    relatedProjectCategory: "interior",
     cover: "int-2.jpg",
     title: "Bespoke Furniture",
     description: "Furniture and fixtures designed around the dimensions, use, and character of a space.",
@@ -39,6 +51,9 @@ export const services = [
   },
   {
     slug: "product-design",
+    searchTitle: "Product & Custom Fixture Design",
+    overview: "We develop project-specific objects and fixtures that belong to their setting. Design studies help clients compare form, finish, and materials before a piece is detailed for fabrication.",
+    relatedProjectCategory: "commercial",
     cover: "comm-1.jpg",
     title: "Product Design",
     description: "Custom objects and design pieces developed for the specific needs and character of a project.",
@@ -47,6 +62,9 @@ export const services = [
   },
   {
     slug: "landscape-design",
+    searchTitle: "Landscape Design Services in Karachi",
+    overview: "Landscape design connects buildings with gardens, patios, streets, and parks. We consider shade, planting, routes, and seating so outdoor space is usable throughout the day.",
+    relatedProjectCategory: "civic-projects",
     cover: "civic-2.jpg",
     title: "Landscape Design",
     description: "Outdoor spaces for gardens, parks, public amenities, and developments.",
@@ -55,6 +73,9 @@ export const services = [
   },
   {
     slug: "lighting-and-acoustics",
+    searchTitle: "Architectural Lighting & Acoustic Design",
+    overview: "Lighting and sound influence how a room feels and how well it works. We coordinate lighting layouts, fixture selections, and acoustic treatment with interior finishes and the activities planned for each space.",
+    relatedProjectCategory: "interior",
     cover: "comm-4.jpg",
     title: "Lighting & Acoustics",
     description: "Lighting and sound planning that considers how a room will be used and experienced.",
@@ -63,6 +84,9 @@ export const services = [
   },
   {
     slug: "visualisation",
+    searchTitle: "3D Architectural Rendering & Visualisation",
+    overview: "Architectural renderings, walkthroughs, and drawings help clients review a design from a pedestrian viewpoint or inside a room. They make it easier to compare finishes, lighting, and layout options before construction.",
+    relatedProjectCategory: "residential",
     cover: "civic-3.jpg",
     title: "Visualisation",
     description: "Drawings, renders, and walkthroughs that help clients understand a proposed design before construction.",
@@ -71,6 +95,9 @@ export const services = [
   },
   {
     slug: "structure-design-consultation",
+    searchTitle: "Structural Design Consultation in Karachi",
+    overview: "Structural consultation coordinates the proposed building layout with supports, spans, and construction requirements. Reviewing that relationship early helps the design team resolve details before they reach the site.",
+    relatedProjectCategory: "civic-projects",
     cover: "view-from-above-of-architectural-blueprint-on-white-paper.jpg",
     title: "Structure Design Consultation",
     description: "Structural design advice and coordination with the wider architectural team.",
@@ -79,6 +106,9 @@ export const services = [
   },
   {
     slug: "material-consultation",
+    searchTitle: "Building Materials & Finishes Consultation",
+    overview: "We help clients compare building materials, finishes, fixtures, and hardware against budget, use, and upkeep. Supplier guidance ties those selections back to the design and construction programme.",
+    relatedProjectCategory: "interior",
     cover: "modern-architecture-e1620293676183.jpg",
     title: "Material Consultation",
     description: "Advice on building materials, finishes, hardware, and fixtures, with selections suited to the project.",
@@ -87,6 +117,9 @@ export const services = [
   },
   {
     slug: "construction-and-development",
+    searchTitle: "Construction & Development in Karachi",
+    overview: "As an architectural and construction practice, Naqshar helps coordinate what the design specifies with what the site team needs to build. The scope can cover construction planning, design coordination, and reviews of work on site.",
+    relatedProjectCategory: "residential",
     cover: "res-10.jpg",
     title: "Construction & Development",
     description: "Practical design and construction support from the development brief through to execution.",
@@ -95,6 +128,9 @@ export const services = [
   },
   {
     slug: "renovation-and-maintenance",
+    searchTitle: "Building Renovation & Maintenance in Karachi",
+    overview: "A renovation starts with a review of the existing building and what should be retained, repaired, or changed. We help plan alterations and finishes for homes and commercial premises around their intended use.",
+    relatedProjectCategory: "interior",
     cover: "int-4.jpg",
     title: "Renovation & Maintenance",
     description: "Redesign, restoration, and ongoing care for existing buildings, from focused upgrades to complex renovations.",
@@ -103,6 +139,9 @@ export const services = [
   },
   {
     slug: "project-management",
+    searchTitle: "Architectural Project Management in Karachi",
+    overview: "Project management keeps design decisions, schedules, material orders, and site work coordinated. We help clients track progress and resolve practical issues as projects move from design through delivery.",
+    relatedProjectCategory: "commercial",
     cover: "team-of-business-people-discussing-construction-plans.jpg",
     title: "Project Management",
     description: "Coordination of project schedules, materials, quality, and decisions throughout delivery.",
@@ -111,6 +150,9 @@ export const services = [
   },
   {
     slug: "communication",
+    searchTitle: "Project Communication & Design Presentations",
+    overview: "We help teams explain the design brief, scope, and value of a commercial project to clients and stakeholders. Presentations can bring together the drawings, imagery, and written information needed for a decision.",
+    relatedProjectCategory: "commercial",
     cover: "business-team-discussing-house-project-at-office.jpg",
     title: "Communication",
     description: "Clear communication of the design, scope, and value of commercial projects.",
@@ -119,6 +161,9 @@ export const services = [
   },
   {
     slug: "artificial-intelligence",
+    searchTitle: "AI-Assisted Architectural Design & Planning",
+    overview: "We use AI-assisted tools to explore concepts and organise project information during planning and design. The design team reviews those outputs alongside the client’s brief and the physical conditions of the site.",
+    relatedProjectCategory: "urban-interventions",
     cover: "civic-7.jpg",
     title: "Artificial Intelligence",
     description: "AI-assisted tools for exploring design options, organising project information, and supporting planning decisions.",
@@ -127,6 +172,9 @@ export const services = [
   },
   {
     slug: "branding",
+    searchTitle: "Branding & Spatial Design for Businesses",
+    overview: "Branding can guide the way customers experience a retail interior, exhibition stand, or workplace. We coordinate visual identity with materials, signage, displays, and architectural details.",
+    relatedProjectCategory: "exhibitions",
     cover: "ex-2.jpg",
     title: "Branding",
     description: "Design collaboration that brings a project’s brand into its interiors, details, and visual presentation.",
@@ -135,6 +183,9 @@ export const services = [
   },
   {
     slug: "real-estate-evaluation-and-marketing",
+    searchTitle: "Real Estate Evaluation & Marketing in Pakistan",
+    overview: "We study comparable properties, local market trends, and project positioning to support development decisions. That research helps clients evaluate options and communicate a project’s value to its intended audience.",
+    relatedProjectCategory: "commercial",
     cover: "mall-1.jpg",
     title: "Real Estate Evaluation & Marketing",
     description: "Market research and project positioning for real estate and development decisions.",
@@ -143,6 +194,9 @@ export const services = [
   },
   {
     slug: "procurement",
+    searchTitle: "Construction Procurement & Supplier Coordination",
+    overview: "A procurement plan connects the design specification with product availability, supplier pricing, and lead times. We compare options and coordinate purchasing decisions within the construction programme.",
+    relatedProjectCategory: "commercial",
     cover: "co-2.jpg",
     title: "Procurement",
     description: "Purchasing plans that align product selection, availability, and supplier costs with the project brief.",
@@ -151,6 +205,9 @@ export const services = [
   },
   {
     slug: "gis-solutions-and-satellite-imagery",
+    searchTitle: "GIS Mapping, Surveys & Satellite Imagery",
+    overview: "GIS mapping, topographical surveys, satellite imagery, and drone coverage help establish what is already on a site. That information gives planning and design teams a clearer basis for testing options.",
+    relatedProjectCategory: "urban-interventions",
     cover: "urban-4.jpg",
     title: "GIS Solutions & Satellite Imagery",
     description: "Mapping and site information for planning, design, and development projects.",

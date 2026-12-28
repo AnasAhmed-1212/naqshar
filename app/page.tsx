@@ -11,6 +11,7 @@ import { AboutSection } from "@/components/about-section";
 import { HeroCard } from "@/components/hero-card";
 import { HomeSections } from "@/components/home-sections";
 import { ImageMaskSequence } from "@/components/image-mask-sequence";
+import { JsonLd } from "@/components/json-ld";
 import { Partners } from "@/components/partners";
 import { PortfolioGrid } from "@/components/portfolio-grid";
 import { ScrollBanner } from "@/components/scroll-banner";
@@ -20,10 +21,18 @@ import { StudioNetwork } from "@/components/studio-network";
 import { StudioStats } from "@/components/studio-stats";
 import { StudioStories } from "@/components/studio-stories";
 import styles from "@/components/scroll-banner.module.css";
+import { pageMetadata, siteDescription } from "@/lib/site-seo";
+import { studioSchema } from "@/lib/studio-schema";
 import residenceDaylight from "@/public/images/naqshar/2026/07/res-3.jpg";
 import residenceDusk from "@/public/images/naqshar/2026/07/res-2.jpg";
 import bannerDrawing from "@/public/banner/front-banner2.png";
 import architect from "@/public/pngss/Untitled Design.png";
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Architects & Interior Designers in Karachi",
+  description: siteDescription,
+});
 
 const features = [
   { number: "01", label: "100% satisfaction guarantee", Icon: BadgeCheck },
@@ -34,6 +43,7 @@ const features = [
 export default function Home() {
   return (
     <div className="home-hero">
+      <JsonLd value={studioSchema} />
       <ScrollBanner
         opening={
           <>

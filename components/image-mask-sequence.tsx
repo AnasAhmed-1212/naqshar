@@ -3,7 +3,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image, { type StaticImageData } from "next/image";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import styles from "./image-mask-sequence.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -19,7 +19,28 @@ type ImageMaskSequenceProps = {
   caption: string;
 };
 
-export function ImageMaskSequence({ first, second, caption }: ImageMaskSequenceProps) {
+const desktopQuery = "(min-width: 54rem)";
+
+function subscribeToDesktopViewport(onChange: () => void) {
+  const viewport = window.matchMedia(desktopQuery);
+  viewport.addEventListener("change", onChange);
+  return () => viewport.removeEventListener("change", onChange);
+}
+
+function isDesktopViewport() {
+  return window.matchMedia(desktopQuery).matches;
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
+export function ImageMaskSequence(props: ImageMaskSequenceProps) {
+  const isDesktop = useSyncExternalStore(subscribeToDesktopViewport, isDesktopViewport, getServerSnapshot);
+  return isDesktop ? <DesktopImageMaskSequence {...props} /> : null;
+}
+
+function DesktopImageMaskSequence({ first, second, caption }: ImageMaskSequenceProps) {
   const stageRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -30,7 +51,7 @@ export function ImageMaskSequence({ first, second, caption }: ImageMaskSequenceP
     const motion = gsap.matchMedia();
     // Wait for the opening banner and smooth scroller to set up their scroll measurements.
     const frame = window.requestAnimationFrame(() => {
-      motion.add("(prefers-reduced-motion: no-preference) and (min-height: 30rem)", () => {
+      motion.add(desktopQuery + " and (prefers-reduced-motion: no-preference) and (min-height: 30rem)", () => {
         stage.dataset.scrollMask = "";
 
         const transition = gsap.timeline({

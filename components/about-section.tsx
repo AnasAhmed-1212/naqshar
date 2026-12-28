@@ -30,10 +30,10 @@ export function AboutSection() {
             A different approach <em>to architecture.</em>
           </h2>
           <p className={styles.introduction}>
-            Naqshar Pvt. Ltd. is a Karachi-based architecture and design practice working across
-            Pakistan. Our work spans residential, commercial, institutional, and urban development
-            projects, with expertise in design, planning, and real estate development. We shape each
-            space around its purpose, context, and community.
+            Naqshar is an architecture and interior design firm in Karachi, Pakistan. Our architects
+            and consultants design homes, workplaces, and civic buildings. We also work on urban
+            planning and real estate development, shaping each project around its site and the
+            people who will use it.
           </p>
         </ScrollReveal>
 

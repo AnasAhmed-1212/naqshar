@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowDown, ArrowLeft } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import type { ReactNode } from "react";
+import { Breadcrumbs, type Breadcrumb } from "./breadcrumbs";
 import { ScrollMedia, ScrollReveal } from "./scroll-motion";
 import styles from "./page-hero.module.css";
 
@@ -9,11 +9,11 @@ type PageHeroProps = {
   title: ReactNode;
   description: string;
   image: { src: string; alt: string; position?: string };
-  back?: { href: string; label: string };
+  breadcrumbs?: Breadcrumb[];
   jump?: { id: string; label: string };
 };
 
-export function PageHero({ title, description, image, back, jump }: PageHeroProps) {
+export function PageHero({ title, description, image, breadcrumbs, jump }: PageHeroProps) {
   return (
     <header className={styles.hero} data-page-hero="">
       <ScrollMedia className={styles.image} parallax>
@@ -29,11 +29,7 @@ export function PageHero({ title, description, image, back, jump }: PageHeroProp
       </ScrollMedia>
       <div className={`site-frame ${styles.frame}`}>
         <ScrollReveal className={styles.copy}>
-          {back && (
-            <Link className={styles.back} href={back.href}>
-              <ArrowLeft size={17} aria-hidden="true" /> {back.label}
-            </Link>
-          )}
+          {breadcrumbs && <Breadcrumbs items={breadcrumbs} className={styles.breadcrumbs} />}
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.description}>{description}</p>
           {jump && (

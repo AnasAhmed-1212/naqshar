@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-seo";
 import { PageHero } from "@/components/page-hero";
 import { Partners } from "@/components/partners";
 import { ScrollReveal } from "@/components/scroll-motion";
@@ -6,10 +6,12 @@ import styles from "@/components/content-page.module.css";
 import { studioTeam } from "@/lib/studio-team";
 import { naqsharImage } from "@/lib/naqshar-images";
 
-export const metadata: Metadata = {
-  title: "Our Team",
-  description: "Meet Naqshar’s founding partners and the architecture, planning, interiors, and development team.",
-};
+export const metadata = pageMetadata({
+  path: "/our-team",
+  title: "Our Architects, Designers & Planners",
+  description: "Meet the founders, architects, interior designers, planners, and technical specialists at Naqshar’s Karachi studio.",
+  image: { src: naqsharImage("founder-11.png", "06"), alt: "M. Hassan Zafar, founder and architect at Naqshar" },
+});
 
 export default function TeamPage() {
   return (

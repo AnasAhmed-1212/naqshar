@@ -7,6 +7,7 @@ import { ScrollReveal } from "@/components/scroll-motion";
 import styles from "@/components/content-page.module.css";
 import { naqsharImage } from "@/lib/naqshar-images";
 import { getProjectCategory, portfolio } from "@/lib/portfolio";
+import { pageMetadata } from "@/lib/site-seo";
 
 type ProjectCategoryPageProps = { params: Promise<{ category: string }> };
 
@@ -18,7 +19,12 @@ export async function generateMetadata({ params }: ProjectCategoryPageProps): Pr
   const category = getProjectCategory((await params).category);
   if (!category) notFound();
 
-  return { title: category.title, description: category.description };
+  return pageMetadata({
+    path: `/projects/${category.slug}`,
+    title: category.searchTitle,
+    description: category.description,
+    image: { src: naqsharImage(category.cover), alt: `${category.title} from the Naqshar portfolio` },
+  });
 }
 
 export default async function ProjectCategoryPage({ params }: ProjectCategoryPageProps) {
@@ -31,7 +37,11 @@ export default async function ProjectCategoryPage({ params }: ProjectCategoryPag
         title={category.title}
         description={category.description}
         image={{ src: naqsharImage(category.cover), alt: "" }}
-        back={{ href: "/projects", label: "All projects" }}
+        breadcrumbs={[
+          { href: "/", label: "Home" },
+          { href: "/projects", label: "Projects" },
+          { href: `/projects/${category.slug}`, label: category.title },
+        ]}
       />
       <div className={`site-frame ${styles.section} ${styles.projectList}`}>
         {category.projects.map(({ title, description, client, scope, images }) => (
@@ -50,7 +60,7 @@ export default async function ProjectCategoryPage({ params }: ProjectCategoryPag
               {images.map((filename, index) => (
                 <ScrollReveal as="li" key={filename} order={index}>
                   <a className={styles.media} href={naqsharImage(filename)} aria-label={`Open ${title}, image ${index + 1}`}>
-                    <Image src={naqsharImage(filename)} alt="" fill sizes="(width < 52rem) 45vw, 30vw" />
+                    <Image src={naqsharImage(filename)} alt={`${title}, project view ${index + 1}`} fill sizes="(width < 52rem) 45vw, 30vw" />
                   </a>
                 </ScrollReveal>
               ))}

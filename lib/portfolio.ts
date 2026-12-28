@@ -9,6 +9,7 @@ export type PortfolioProject = {
 type ProjectCategory = {
   slug: string;
   title: string;
+  searchTitle: string;
   description: string;
   cover: string;
   projects: PortfolioProject[];
@@ -17,6 +18,7 @@ type ProjectCategory = {
 export const portfolio: ProjectCategory[] = [
   {
     slug: "civic-projects",
+    searchTitle: "Civic Architecture & Master Planning Projects",
     title: "Civic Projects",
     description: "Public buildings, institutional campuses, and master plans shaped around the communities they serve.",
     cover: "civic-8.jpg",
@@ -32,6 +34,7 @@ export const portfolio: ProjectCategory[] = [
   },
   {
     slug: "commercial",
+    searchTitle: "Commercial Architecture & Workplace Projects",
     title: "Commercial",
     description: "Retail, workplace, and mixed-use spaces informed by the needs of the business and the people who use them.",
     cover: "comm-4.jpg",
@@ -66,6 +69,7 @@ export const portfolio: ProjectCategory[] = [
   },
   {
     slug: "exhibitions",
+    searchTitle: "Exhibition Stand & Display Design Portfolio",
     title: "Exhibitions",
     description: "Exhibition stands and product displays designed for trade shows in Karachi and Lahore.",
     cover: "ex-2.jpg",
@@ -80,6 +84,7 @@ export const portfolio: ProjectCategory[] = [
   },
   {
     slug: "interior",
+    searchTitle: "Interior Architecture & Design Projects",
     title: "Interiors",
     description: "Interior architecture for workplaces and homes, including bespoke furniture and details.",
     cover: "int-3.jpg",
@@ -114,6 +119,7 @@ export const portfolio: ProjectCategory[] = [
   },
   {
     slug: "residential",
+    searchTitle: "Residential Architecture Projects in Pakistan",
     title: "Residential",
     description: "Homes shaped by the site, the people who live there, and the routines they share.",
     cover: "res-3.jpg",
@@ -146,6 +152,7 @@ export const portfolio: ProjectCategory[] = [
   },
   {
     slug: "urban-interventions",
+    searchTitle: "Urban Design & Public Space Projects in Karachi",
     title: "Urban Interventions",
     description: "Public-space proposals that make streets easier to walk, easier to access, and more inviting.",
     cover: "urban-7.jpg",

@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteIntro } from "@/components/site-intro";
 import { SiteScroll } from "@/components/site-scroll";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { siteDescription, siteName, siteOrigin } from "@/lib/site-seo";
 import "./globals.css";
 import "./site.css";
 
@@ -20,12 +21,10 @@ const glacialIndifference = localFont({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Naqshar | Architects & Consultants",
-    template: "%s | Naqshar",
-  },
-  description:
-    "Naqshar is a Karachi-based architecture, interiors, planning, and development practice working across Pakistan.",
+  metadataBase: new URL(siteOrigin),
+  title: { default: siteName, template: "%s | Naqshar" },
+  description: siteDescription,
+  applicationName: siteName,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

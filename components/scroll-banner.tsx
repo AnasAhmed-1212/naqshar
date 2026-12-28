@@ -26,13 +26,7 @@ export function ScrollBanner({ opening, children }: { opening: ReactNode; childr
     const motion = gsap.matchMedia();
     // Let the shared layout install its scroll proxy before the banner pins.
     const frame = window.requestAnimationFrame(() => {
-      motion.add({
-        compact: "(width < 54rem)",
-        allowMotion: "(prefers-reduced-motion: no-preference)",
-      }, ({ conditions }) => {
-        if (!conditions?.allowMotion) return;
-
-        const compact = conditions.compact;
+      motion.add("(min-width: 54rem) and (prefers-reduced-motion: no-preference)", () => {
         const headerHeight = () => header?.offsetHeight ?? 0;
         stage.dataset.scrollReveal = "pinned";
 
@@ -50,10 +44,7 @@ export function ScrollBanner({ opening, children }: { opening: ReactNode; childr
               const overflow = Math.max(0, stage.offsetHeight + headerHeight() - window.innerHeight);
               return `top ${headerHeight() - overflow}px`;
             },
-            end: () => {
-              const height = compact ? front.clientHeight + headerHeight() : window.innerHeight;
-              return `+=${Math.max(440, height * 0.72)}`;
-            },
+            end: () => `+=${Math.max(440, window.innerHeight * 0.72)}`,
             pin: true,
             scrub: true,
             invalidateOnRefresh: true,
@@ -76,7 +67,7 @@ export function ScrollBanner({ opening, children }: { opening: ReactNode; childr
             scale: () => coverScale() * 1.14,
             xPercent: 0,
             yPercent: 0,
-            y: compact ? () => (front.clientHeight - sheet.offsetHeight) / 2 - sheet.offsetTop : 0,
+            y: 0,
             duration: 0.32,
           }, 0.68)
           .to(cardTitle, {

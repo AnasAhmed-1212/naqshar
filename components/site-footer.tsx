@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { siteMapLink, siteNavigation } from "@/lib/site-navigation";
 import { studioAddress, studioDirections, studioEmails, studioPhones } from "@/lib/studio-contact";
 import { SocialLinks } from "./social-links";
 import { FooterNewsletter } from "./footer-newsletter";
@@ -8,15 +9,7 @@ import { ScrollReveal } from "./scroll-motion";
 import styles from "./site-footer.module.css";
 import drawing from "@/public/banner/front-banner2.png";
 
-const links = [
-  { label: "Home", href: "/" },
-  { label: "About us", href: "/about-us" },
-  { label: "Services", href: "/services" },
-  { label: "Our team", href: "/our-team" },
-  { label: "Projects", href: "/projects" },
-  { label: "Blog", href: "/blogs" },
-  { label: "Contact us", href: "/contact-us" },
-];
+const links = [...siteNavigation, siteMapLink];
 
 export function SiteFooter() {
   return (

@@ -71,7 +71,6 @@
   line-height: 1.57;
 }
 
-.back,
 .jump {
   display: inline-flex;
   align-items: center;
@@ -82,14 +81,31 @@
   font-weight: 630;
 }
 
-.back {
-  margin-bottom: 0.65rem;
+.breadcrumbs {
+  margin-bottom: clamp(0.65rem, 1.5vw, 1rem);
+  color: #f2e9d9;
+  font-size: 0.89rem;
+  line-height: 1.4;
 }
 
-.back:hover {
+.breadcrumbs ol,
+.breadcrumbs li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.breadcrumbs a {
+  min-height: 2rem;
+  padding-block: 0.35rem;
   color: var(--site-accent);
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.breadcrumbs li svg {
+  flex: none;
 }
 
 .jump {

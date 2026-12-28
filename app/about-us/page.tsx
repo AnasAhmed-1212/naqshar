@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-seo";
 import Link from "next/link";
 import { AboutSection } from "@/components/about-section";
 import { PageHero } from "@/components/page-hero";
@@ -8,10 +8,12 @@ import { StudioStats } from "@/components/studio-stats";
 import styles from "@/components/content-page.module.css";
 import { naqsharImage } from "@/lib/naqshar-images";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description: "Learn how Naqshar approaches architecture, interiors, urban planning, and development from its Karachi studio.",
-};
+export const metadata = pageMetadata({
+  path: "/about-us",
+  title: "About Our Karachi Architecture Studio",
+  description: "Learn about Naqshar’s architecture and interior design firm in Karachi and our approach to urban planning, construction, and real estate development.",
+  image: { src: naqsharImage("res-6.jpg"), alt: "Residential design with planted terraces" },
+});
 
 export default function AboutPage() {
   return (

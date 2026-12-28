@@ -407,27 +407,6 @@
   }
 }
 
-@media (width < 54rem) and (height < 36rem) {
-  .banner[data-scroll-reveal="pinned"] .opening {
-    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
-    gap: 0.35rem;
-  }
-
-  .banner[data-scroll-reveal="pinned"] .intro h1 {
-    margin-bottom: 0.45rem;
-    font-size: clamp(1.25rem, 6.4vw, 2rem);
-  }
-
-  .banner[data-scroll-reveal="pinned"] .sheet {
-    width: min(68%, 17rem, max(7.5rem, calc((100svh - var(--site-header-clearance) - 19rem) * 0.96)));
-  }
-
-  .banner[data-scroll-reveal="pinned"] .features li {
-    gap: 0.25rem;
-    min-height: 3.75rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sheetSurface {
     transform: none !important;

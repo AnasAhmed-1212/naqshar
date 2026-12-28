@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -8,10 +8,12 @@ import styles from "@/components/content-page.module.css";
 import { naqsharImage } from "@/lib/naqshar-images";
 import { studioArticles } from "@/lib/studio-articles";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Notes on architecture, interior design, and urban planning from Naqshar’s Karachi studio.",
-};
+export const metadata = pageMetadata({
+  path: "/blogs",
+  title: "Architecture & Interior Design Journal",
+  description: "Read Naqshar’s studio journal on Pakistani architecture, workplace interiors, multigenerational homes, and urban design in Karachi.",
+  image: { src: naqsharImage("architecture-in-seul.jpg"), alt: "Curved architecture with sweeping panel lines" },
+});
 
 export default function BlogsPage() {
   return (
